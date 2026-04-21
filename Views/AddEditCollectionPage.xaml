@@ -16,7 +16,7 @@
                 <Grid ColumnDefinitions="*,Auto">
                     <Entry x:Name="EmojiEntry"
                            Style="{StaticResource StyledEntry}"
-                           Placeholder="np. 📚"
+                           Placeholder="eg. 📚"
                            Text="📦"
                            MaxLength="4" />
                     <HorizontalStackLayout Grid.Column="1" Spacing="6" Margin="8,0,0,0">
