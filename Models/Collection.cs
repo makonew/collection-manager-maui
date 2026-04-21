@@ -5,6 +5,7 @@ public class Collection
     public string Id { get; set; } = Guid.NewGuid().ToString();
     public string Name { get; set; } = string.Empty;
     public string Category { get; set; } = string.Empty;
+
     public string Description { get; set; } = string.Empty;
     public string IconEmoji { get; set; } = "📦";
     public DateTime DateCreated { get; set; } = DateTime.Now;
@@ -18,10 +19,12 @@ public class Collection
     public int WantCount => Items.Count(i => i.Status == ItemStatus.WantToBuy);
     public decimal TotalValue => Items.Where(i => i.Status != ItemStatus.Sold).Sum(i => i.Price);
 
+
     public string SerializeHeader()
     {
         return $"COLLECTION|{Id}|{EscapeField(Name)}|{EscapeField(Category)}|{EscapeField(Description)}|{EscapeField(IconEmoji)}|{DateCreated:yyyy-MM-dd HH:mm:ss}";
     }
+
 
     public string SerializeCustomColumns()
     {
