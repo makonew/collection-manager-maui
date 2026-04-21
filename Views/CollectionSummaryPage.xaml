@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManager.Views.CollectionSummaryPage"
+             Title="Summary">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="12">
+
+                <Label x:Name="CollectionTitle"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,8,0,4" />
+
+                <Label x:Name="CollectionCategory"
+                       Style="{StaticResource SubtitleLabel}"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,0,0,16" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                    <Frame Grid.Column="0" Style="{StaticResource CardFrame}">
+                        <StackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label Text="📦" FontSize="32" HorizontalOptions="Center" />
+                            <Label x:Name="TotalCountLabel"
+                                   Text="0"
+                                   FontSize="36"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentAmber}"
+                                   HorizontalOptions="Center" />
+                            <Label Text="All"
+                                   Style="{StaticResource SubtitleLabel}"
+                                   HorizontalOptions="Center" />
+                        </StackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="1" Style="{StaticResource CardFrame}">
+                        <StackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label x:Name="OwnedCountLabel"
+                                   Text="0"
+                                   FontSize="36"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentTeal}"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Owned"
+                                   Style="{StaticResource SubtitleLabel}"
+                                   HorizontalOptions="Center" />
+                        </StackLayout>
+                    </Frame>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+
+                    <Frame Grid.Column="0"
+                           BackgroundColor="{StaticResource BackgroundCard}"
+                           BorderColor="{StaticResource BorderColor}"
+                           CornerRadius="14" Padding="12,10" HasShadow="False">
+                        <StackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label x:Name="SoldCountLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextMuted}"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Sprzedanych"
+                                   Style="{StaticResource CaptionLabel}"
+                                   HorizontalOptions="Center" />
+                        </StackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="1"
+                           BackgroundColor="{StaticResource BackgroundCard}"
+                           BorderColor="{StaticResource BorderColor}"
+                           CornerRadius="14" Padding="12,10" HasShadow="False">
+                        <StackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label x:Name="ForSaleCountLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentAmber}"
+                                   HorizontalOptions="Center" />
+                            <Label Text="For sale"
+                                   Style="{StaticResource CaptionLabel}"
+                                   HorizontalOptions="Center" />
+                        </StackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="2"
+                           BackgroundColor="{StaticResource BackgroundCard}"
+                           BorderColor="{StaticResource BorderColor}"
+                           CornerRadius="14" Padding="12,10" HasShadow="False">
+                        <StackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label Text="🛒" FontSize="24" HorizontalOptions="Center" />
+                            <Label x:Name="WantCountLabel"
+                                   Text="0"
+                                   FontSize="28"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource AccentCoral}"
+                                   HorizontalOptions="Center" />
+                            <Label Text="Want to buy"
+                                   Style="{StaticResource CaptionLabel}"
+                                   HorizontalOptions="Center" />
+                        </StackLayout>
+                    </Frame>
+                </Grid>
+
+                <Frame BackgroundColor="{StaticResource BackgroundCard}"
+                       BorderColor="{StaticResource AccentAmber}"
+                       CornerRadius="16" Padding="20,16" HasShadow="False">
+                    <StackLayout HorizontalOptions="Center" Spacing="6">
+                        <Label Text="Collection value"
+                               Style="{StaticResource SubtitleLabel}"
+                               HorizontalOptions="Center" />
+                        <Label x:Name="TotalValueLabel"
+                               Text="0,00 zł"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource AccentAmber}"
+                               HorizontalOptions="Center" />
+                        <Label Text="(active items, not sold)"
+                               Style="{StaticResource CaptionLabel}"
+                               HorizontalOptions="Center" />
+                    </StackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource CardFrame}">
+                    <StackLayout HorizontalOptions="Center" Spacing="6">
+                        <Label Text="Average rating"
+                               Style="{StaticResource SubtitleLabel}"
+                               HorizontalOptions="Center" />
+                        <Label x:Name="AvgRatingLabel"
+                               Text="–"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource AccentTeal}"
+                               HorizontalOptions="Center" />
+                        <Label Text="in 1–10 scale"
+                               Style="{StaticResource CaptionLabel}"
+                               HorizontalOptions="Center" />
+                    </StackLayout>
+                </Frame>
+
+                <BoxView Style="{StaticResource Separator}" />
+
+                <Label Text="Statuses"
+                       Style="{StaticResource TitleLabel}"
+                       Margin="0,4,0,8" />
+
+                <StackLayout x:Name="StatusBarsStack" Spacing="10" />
+
+                <BoxView Style="{StaticResource Separator}" />
+
+                <Label Text="Best rated"
+                       Style="{StaticResource TitleLabel}"
+                       Margin="0,4,0,8" />
+
+                <StackLayout x:Name="TopItemsStack" Spacing="6" />
+
+                <BoxView Style="{StaticResource Separator}" />
+                <Label x:Name="DateLabel"
+                       Style="{StaticResource CaptionLabel}"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,16" />
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

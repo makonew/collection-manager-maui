@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CollectionManager.Models"
+             x:Class="CollectionManager.Views.CollectionDetailPage">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="✏️" Clicked="OnEditCollectionClicked" />
+        <ToolbarItem Text="📊" Clicked="OnSummaryClicked" />
+        <ToolbarItem Text="📤" Clicked="OnExportClicked" />
+        <ToolbarItem Text="📥" Clicked="OnImportClicked" />
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="16">
+
+            <Frame Grid.Row="0"
+                   BackgroundColor="{StaticResource BackgroundCard}"
+                   BorderColor="{StaticResource BorderColor}"
+                   CornerRadius="12" Padding="12" HasShadow="False"
+                   Margin="0,0,0,10">
+                <Label x:Name="SummaryBar"
+                       Style="{StaticResource SubtitleLabel}"
+                       LineBreakMode="WordWrap" />
+            </Frame>
+
+            <SearchBar Grid.Row="1"
+                       x:Name="SearchBar"
+                       Style="{StaticResource StyledSearchBar}"
+                       Placeholder="Search in collection"
+                       TextChanged="OnSearchTextChanged"
+                       Margin="0,0,0,10" />
+
+            <Frame Grid.Row="2"
+                   BackgroundColor="{StaticResource BackgroundSecondary}"
+                   BorderColor="{StaticResource BorderColorLight}"
+                   CornerRadius="10" Padding="10,6" HasShadow="False"
+                   Margin="0,0,0,6">
+                <Grid x:Name="ColumnHeadersGrid">
+
+                </Grid>
+            </Frame>
+
+            <CollectionView Grid.Row="3"
+                            x:Name="ItemsView"
+                            ItemsSource="{Binding FilteredItems}"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Margin="0,40">
+                        <Label Text="No items"
+                               Style="{StaticResource TitleLabel}"
+                               HorizontalOptions="Center" />
+                        <Label Text="Add first item!"
+                               Style="{StaticResource SubtitleLabel}"
+                               HorizontalOptions="Center" />
+                    </StackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:CollectionItem">
+                        <Frame BackgroundColor="{StaticResource BackgroundCard}"
+                               BorderColor="{StaticResource BorderColor}"
+                               CornerRadius="14" Padding="12,10" HasShadow="False"
+                               Margin="0,4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition Width="36" />
+                                    <ColumnDefinition Width="36" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <Label Grid.Column="0" Grid.Row="0"
+                                       Text="{Binding Name}"
+                                       FontSize="16" FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimary}"
+                                       LineBreakMode="TailTruncation" />
+
+                                <Frame Grid.Column="1" Grid.Row="0"
+                                       BackgroundColor="{StaticResource AccentAmber}"
+                                       CornerRadius="8" Padding="6,2" HasShadow="False"
+                                       HorizontalOptions="Center">
+                                            <Label Text="{Binding Status}"
+                                            FontSize="11" FontAttributes="Bold"
+                                            TextColor="{StaticResource TextOnAccent}" />
+                                </Frame>
+
+                                <Button Grid.Column="2" Grid.Row="0" Grid.RowSpan="2"
+                                        Text="✏"
+                                        FontSize="16"
+                                        BackgroundColor="{StaticResource BackgroundSecondary}"
+                                        TextColor="{StaticResource AccentAmber}"
+                                        CornerRadius="8"
+                                        Padding="0"
+                                        WidthRequest="36"
+                                        HeightRequest="36"
+                                        Clicked="OnEditItemClicked"
+                                        Command="{Binding}" />
+
+                                <Button Grid.Column="3" Grid.Row="0" Grid.RowSpan="2"
+                                        Text="🗑"
+                                        FontSize="16"
+                                        BackgroundColor="{StaticResource BackgroundSecondary}"
+                                        TextColor="{StaticResource AccentCoral}"
+                                        CornerRadius="8"
+                                        Padding="0"
+                                        WidthRequest="36"
+                                        HeightRequest="36"
+                                        Clicked="OnDeleteItemClicked"
+                                        Command="{Binding}" />
+
+                                <Label Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2"
+                                       FontSize="13" TextColor="{StaticResource TextSecondary}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Price, StringFormat='{0:F2} zł'}" TextColor="{StaticResource AccentAmber}" />
+                                            <Span Text="  " />
+                                            <Span Text="{Binding Rating, StringFormat='{0}/10'}" TextColor="{StaticResource AccentTeal}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Grid.Row="4"
+                    Text="Add Item"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnAddItemClicked"
+                    Margin="0,10,0,8" />
+
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

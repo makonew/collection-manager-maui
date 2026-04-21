@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManager.Views.AddEditItemPage"
+             Title="Add Item">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="4">
+
+                <Label Text="Item Details"
+                       Style="{StaticResource HeadlineLabel}"
+                       Margin="0,0,0,16" />
+
+                <Label Text="IMAGE" Style="{StaticResource FormLabel}" />
+                <Grid ColumnDefinitions="80,*" ColumnSpacing="12" Margin="0,0,0,8">
+                    <Frame x:Name="ImagePreviewFrame"
+                           WidthRequest="80" HeightRequest="80"
+                           CornerRadius="12"
+                           BackgroundColor="{StaticResource BackgroundInput}"
+                           BorderColor="{StaticResource BorderColor}"
+                           Padding="0" HasShadow="False"
+                           IsClippedToBounds="True">
+                        <Image x:Name="ImagePreview"
+                               Aspect="AspectFill"
+                               IsVisible="False" />
+                    </Frame>
+                    <StackLayout Grid.Column="1" VerticalOptions="Center" Spacing="8">
+                        <Button Text="Select Image"
+                                Style="{StaticResource SecondaryButton}"
+                                Clicked="OnSelectImageClicked" />
+                        <Button x:Name="ClearImageBtn"
+                                Text="Remove Image"
+                                Style="{StaticResource GhostButton}"
+                                Clicked="OnClearImageClicked"
+                                IsVisible="False" />
+                    </StackLayout>
+                </Grid>
+
+                <Label Text="NAME *" Style="{StaticResource FormLabel}" />
+                <Entry x:Name="NameEntry"
+                       Style="{StaticResource StyledEntry}"
+                       Placeholder="Item name" />
+
+                <Label Text="STATUS" Style="{StaticResource FormLabel}"/>
+                <Picker x:Name="StatusPicker"
+                        Style="{StaticResource StyledPicker}"
+                        Title="Select status">
+                    <Picker.Items>
+                        <x:String>New</x:String>
+                        <x:String>Used</x:String>
+                        <x:String>For Sale</x:String>
+                        <x:String>Sold</x:String>
+                        <x:String>Want to Buy</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <Label Text="PRICE (PLN)" Style="{StaticResource FormLabel}" />
+                <Entry x:Name="PriceEntry"
+                       Style="{StaticResource StyledEntry}"
+                       Placeholder="0.00"
+                       Keyboard="Numeric" />
+
+                <Label x:Name="RatingLabel"
+                       Text="RATING: 5/10"
+                       Style="{StaticResource FormLabel}" />
+                <Slider x:Name="RatingSlider"
+                        Minimum="1"
+                        Maximum="10"
+                        Value="5"
+                        MinimumTrackColor="{StaticResource AccentAmber}"
+                        MaximumTrackColor="{StaticResource BorderColor}"
+                        ThumbColor="{StaticResource AccentAmber}"
+                        ValueChanged="OnRatingChanged"
+                        Margin="0,4" />
+                <Grid ColumnDefinitions="*,*,*,*,*,*,*,*,*,*" Margin="0,-4,0,4">
+                    <Label Grid.Column="0" Text="1" Style="{StaticResource CaptionLabel}" HorizontalOptions="Start" />
+                    <Label Grid.Column="9" Text="10" Style="{StaticResource CaptionLabel}" HorizontalOptions="End" />
+                </Grid>
+
+                <Label Text="COMMENT" Style="{StaticResource FormLabel}" />
+                <Frame BackgroundColor="{StaticResource BackgroundInput}"
+                       BorderColor="{StaticResource BorderColor}"
+                       CornerRadius="12" Padding="8" HasShadow="False">
+                    <Editor x:Name="CommentEditor"
+                            Style="{StaticResource StyledEditor}"
+                            Placeholder="Your notes about this item..."
+                            HeightRequest="80" />
+                </Frame>
+
+                <BoxView Style="{StaticResource Separator}" Margin="0,12" />
+
+                <Label Text="ADDITIONAL INFORMATION"
+                       Style="{StaticResource TitleLabel}"
+                       Margin="0,0,0,8" />
+                <StackLayout x:Name="CustomFieldsStack" Spacing="6">
+                </StackLayout>
+
+                <BoxView Style="{StaticResource Separator}" Margin="0,12" />
+
+                <Button x:Name="SaveButton"
+                        Text="Save Item"
+                        Style="{StaticResource PrimaryButton}"
+                        Clicked="OnSaveClicked"
+                        Margin="0,4,0,24" />
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

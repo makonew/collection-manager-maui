@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CollectionManager.Views.AddEditCollectionPage"
+             Title="New collection">
+
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Padding="20" Spacing="4">
+
+                <Label Text="Collection details"
+                       Style="{StaticResource HeadlineLabel}"
+                       Margin="0,0,0,16" />
+
+                <Label Text="Icon (emoji)" Style="{StaticResource FormLabel}" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <Entry x:Name="EmojiEntry"
+                           Style="{StaticResource StyledEntry}"
+                           Placeholder="np. 📚"
+                           Text="📦"
+                           MaxLength="4" />
+                    <HorizontalStackLayout Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+                        <Button Text="📚" FontSize="22" BackgroundColor="{StaticResource BackgroundInput}"
+                                TextColor="{StaticResource TextPrimary}" Padding="10,8" CornerRadius="10"
+                                Clicked="OnEmojiPresetClicked" CommandParameter="📚" />
+                        <Button Text="🎮" FontSize="22" BackgroundColor="{StaticResource BackgroundInput}"
+                                TextColor="{StaticResource TextPrimary}" Padding="10,8" CornerRadius="10"
+                                Clicked="OnEmojiPresetClicked" CommandParameter="🎮" />
+                        <Button Text="🎲" FontSize="22" BackgroundColor="{StaticResource BackgroundInput}"
+                                TextColor="{StaticResource TextPrimary}" Padding="10,8" CornerRadius="10"
+                                Clicked="OnEmojiPresetClicked" CommandParameter="🎲" />
+                        <Button Text="🧩" FontSize="22" BackgroundColor="{StaticResource BackgroundInput}"
+                                TextColor="{StaticResource TextPrimary}" Padding="10,8" CornerRadius="10"
+                                Clicked="OnEmojiPresetClicked" CommandParameter="🧩" />
+                        <Button Text="🎵" FontSize="22" BackgroundColor="{StaticResource BackgroundInput}"
+                                TextColor="{StaticResource TextPrimary}" Padding="10,8" CornerRadius="10"
+                                Clicked="OnEmojiPresetClicked" CommandParameter="🎵" />
+                        <Button Text="🃏" FontSize="22" BackgroundColor="{StaticResource BackgroundInput}"
+                                TextColor="{StaticResource TextPrimary}" Padding="10,8" CornerRadius="10"
+                                Clicked="OnEmojiPresetClicked" CommandParameter="🃏" />
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <Label Text="Collection Name *" Style="{StaticResource FormLabel}" />
+                <Entry x:Name="NameEntry"
+                       Style="{StaticResource StyledEntry}"
+                       Placeholder="np. My SF books" />
+
+                <Label Text="Category" Style="{StaticResource FormLabel}" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Entry x:Name="CategoryEntry"
+                           Style="{StaticResource StyledEntry}"
+                           Placeholder="eg. Books, Games, TCG Cards..." />
+                    <Picker x:Name="CategoryPicker"
+                            Grid.Column="1"
+                            Style="{StaticResource StyledPicker}"
+                            Title="Predefined"
+                            WidthRequest="110"
+                            SelectedIndexChanged="OnCategoryPickerChanged">
+                        <Picker.Items>
+                            <x:String>Books</x:String>
+                            <x:String>PC Games</x:String>
+                            <x:String>Console Games</x:String>
+                            <x:String>Board Games</x:String>
+                            <x:String>LEGO</x:String>
+                            <x:String>TCG Cards</x:String>
+                            <x:String>CDs/Vinyl Records</x:String>
+                            <x:String>Figures</x:String>
+                            <x:String>Comics/Manga</x:String>
+                            <x:String>Other</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </Grid>
+
+                <Label Text="Description (optional)" Style="{StaticResource FormLabel}" />
+                <Frame BackgroundColor="{StaticResource BackgroundInput}"
+                       BorderColor="{StaticResource BorderColor}"
+                       CornerRadius="12" Padding="8" HasShadow="False">
+                    <Editor x:Name="DescriptionEditor"
+                            Style="{StaticResource StyledEditor}"
+                            Placeholder="Short collection description..."
+                            HeightRequest="80" />
+                </Frame>
+
+                <BoxView Style="{StaticResource Separator}" Margin="0,16" />
+
+                <Label Text=" Custom Columns"
+                       Style="{StaticResource TitleLabel}"
+                       Margin="0,0,0,8" />
+                <Label Text="Add custom fields to this collection"
+                       Style="{StaticResource SubtitleLabel}"
+                       Margin="0,0,0,12" />
+
+                <StackLayout x:Name="CustomColumnsStack" Spacing="6">
+
+                </StackLayout>
+
+                <Button Text="Add column"
+                        Style="{StaticResource SecondaryButton}"
+                        Clicked="OnAddCustomColumnClicked"
+                        Margin="0,8" />
+
+                <BoxView Style="{StaticResource Separator}" Margin="0,8" />
+
+                <Button x:Name="SaveButton"
+                        Text="Save collection"
+                        Style="{StaticResource PrimaryButton}"
+                        Clicked="OnSaveClicked"
+                        Margin="0,8,0,24" />
+
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

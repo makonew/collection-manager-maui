@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:CollectionManager.Models"
+             x:Class="CollectionManager.Views.MainPage"
+             Title="Collection Manager">
+
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16">
+
+            <StackLayout Grid.Row="0" Margin="0,8,0,16">
+                <Label Text="My Collections"
+                       Style="{StaticResource HeadlineLabel}" />
+                <Label x:Name="DataPathLabel"
+                       Style="{StaticResource CaptionLabel}"
+                       LineBreakMode="TailTruncation" />
+            </StackLayout>
+
+            <ActivityIndicator Grid.Row="1"
+                               x:Name="LoadingIndicator"
+                               IsVisible="False"
+                               IsRunning="False"
+                               Color="{StaticResource AccentAmber}"
+                               HeightRequest="40" />
+
+            <ScrollView Grid.Row="2">
+                <StackLayout x:Name="CollectionsStack" Spacing="0">
+
+                    <StackLayout x:Name="EmptyState"
+                                 IsVisible="False"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 Spacing="12"
+                                 Margin="0,60,0,0">
+                        <Label Text="No collections"
+                               Style="{StaticResource TitleLabel}"
+                               HorizontalOptions="Center" />
+                        <Label Text="Add your first collection!"
+                               Style="{StaticResource SubtitleLabel}"
+                               HorizontalOptions="Center" />
+                    </StackLayout>
+
+                    <CollectionView x:Name="CollectionsView"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Collection">
+                                <Frame Style="{StaticResource CardFrame}" Margin="0,6">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnCollectionTapped"
+                                                              CommandParameter="{Binding .}" />
+                                    </Frame.GestureRecognizers>
+                                    <Grid ColumnDefinitions="60,*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                                        <Label Grid.RowSpan="3"
+                                               Text="{Binding IconEmoji}"
+                                               FontSize="36"
+                                               VerticalOptions="Center"
+                                               HorizontalOptions="Center" />
+
+                                        <Label Grid.Column="1" Grid.Row="0"
+                                               Text="{Binding Name}"
+                                               Style="{StaticResource TitleLabel}"
+                                               Margin="12,0,0,0" />
+
+                                        <Label Grid.Column="1" Grid.Row="1"
+                                               Text="{Binding Category}"
+                                               Style="{StaticResource SubtitleLabel}"
+                                               Margin="12,2,0,0" />
+
+                                        <Label Grid.Column="1" Grid.Row="2"
+                                               Margin="12,4,0,0"
+                                               FontSize="12">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="Posiadane: " TextColor="{StaticResource TextMuted}" />
+                                                    <Span Text="{Binding OwnedCount}" TextColor="{StaticResource AccentTeal}" FontAttributes="Bold" />
+                                                    <Span Text="  Sprzedane: " TextColor="{StaticResource TextMuted}" />
+                                                    <Span Text="{Binding SoldCount}" TextColor="{StaticResource TextMuted}" FontAttributes="Bold" />
+                                                    <Span Text="  Na sprzedaż: " TextColor="{StaticResource TextMuted}" />
+                                                    <Span Text="{Binding ForSaleCount}" TextColor="{StaticResource AccentAmber}" FontAttributes="Bold" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <Button Grid.Column="2" Grid.RowSpan="3"
+                                                Text="🗑"
+                                                FontSize="18"
+                                                BackgroundColor="Transparent"
+                                                TextColor="{StaticResource AccentCoral}"
+                                                Padding="8"
+                                                Clicked="OnDeleteCollectionClicked"
+                                                CommandParameter="{Binding .}"
+                                                VerticalOptions="Center" />
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </StackLayout>
+            </ScrollView>
+
+            <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,12,0,8">
+                <Button Grid.Column="0"
+                        Text="New collection"
+                        Style="{StaticResource PrimaryButton}"
+                        Clicked="OnAddCollectionClicked" />
+                <Button Grid.Column="1"
+                        Text="Import"
+                        Style="{StaticResource SecondaryButton}"
+                        Clicked="OnImportClicked" />
+            </Grid>
+
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>
